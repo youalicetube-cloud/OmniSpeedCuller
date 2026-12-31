@@ -1,4 +1,4 @@
-# OmniSpeedCuller（オムニスピードカラー） v7.96
+# OmniSpeedCuller（オムニスピードカラー） v7.97
 
 **Windows 11 向け 高速写真・動画選別／書庫センター独立起動／RAW+JPG連動／一括リネーム＆リサイズ支援アプリ**
 
@@ -15,7 +15,7 @@ OmniSpeedCuller（オムニスピードカラー）は、大量の撮影カッ�
 * 撮影日時差（しきい値調整可）や連番をもとにした連写グループの自動まとめと、折りたたみ・展開・色分け表示
 * 日付範囲・カメラ機種・レンズ名・サブフォルダ再帰対応の高度検索（内蔵進捗バー・中止対応・右クリック対象フォルダ優先）
 * RAW＋JPG/HEIFのペア連動、レーティング（0〜5）、投稿待ちフラグ、未選択起動・複数フォルダ追加・D&D・`{folder}` 連番・順次リネーム対応の一括リネーム（プレビュー＆Undo付き）、隔離領域（`.osc_trash/`）を備えたアプリ内ゴミ箱
-* 実フォルダを汚さない仮想ツリー、書庫内の階層閲覧・外部ドロップ・再圧縮書き戻し、プラグイン経由の `.psd` デコード対応
+* 実フォルダを汚さない仮想ツリー、次世代の書庫形式（`.zst` / `.tar.zst` / `.br` / `.knz` / `.bcm`）の直読・展開・作成および `Kanzi64.exe` / `bcm.exe` 連携、書庫内の階層閲覧・外部ドロップ・再圧縮書き戻し、プラグイン経由の `.psd` デコード対応
 
 ### ビューワ・比較・動画＆音楽プレイヤー
 * 左右2枚比較（シンクロズーム、1枠目ロック、片側差し替え時のズレ抑制）とEXIF向き補正・フィット／等倍表示
@@ -41,7 +41,7 @@ OmniSpeedCuller is an all-in-one Windows desktop suite built for working through
 * Automatic burst grouping by timestamp delta (configurable threshold) or sequence numbers, with collapsible stacks and state color-coding
 * Advanced search across date ranges, camera models, lenses, and recursive subfolders, complete with an embedded progress bar, cancel control, and right-click target folder priority
 * RAW+JPG/HEIF pair linking, star ratings (0-5), post-queue flags, batch rename with preview, undo, empty-start launch, multi-folder D&D, `{folder}` tokens, and sequential folder rename, plus an in-app trash quarantine (`.osc_trash/`)
-* Virtual folder trees without moving source files, hierarchical archive browsing with external drag-and-drop and repack-on-edit, plus plugin-backed `.psd` decoding
+* Virtual folder trees without moving source files, next-generation archive support (`.zst`, `.tar.zst`, `.br`, `.knz`, `.bcm` with `Kanzi64.exe` / `bcm.exe` integration), hierarchical archive browsing with external drag-and-drop and repack-on-edit, plus plugin-backed `.psd` decoding
 
 ### Viewer, Comparison & Media Playback
 * Dual-image comparison with synced zoom, slot-1 locking, and offset stabilization on single-slot swaps, alongside EXIF orientation, fit, and 1:1 views
@@ -72,14 +72,14 @@ OmniSpeedCuller is an all-in-one Windows desktop suite built for working through
 
 ---
 
-## 2. 起動方法 ＆ 配布用 EXE の作成・運用（v7.96）
+## 2. 起動方法 ＆ 配布用 EXE の作成・運用（v7.97）
 
 1. **EXE 配布版での利用（推奨）**
    * 配布 ZIP を解凍したフォルダ内の実行ファイル（`dist\OmniSpeedCuller\OmniSpeedCuller.exe` 等）からそのまま起動できます。
 2. **初回起動（Python 版・開発元環境）**
    * `起動.bat` をダブルクリックすると専用 `venv` を自動構築して起動します。単体確認は `独立ビューワ単体起動.bat` をご利用ください。
-3. **書庫関連付け（`.zip` / `.7z` / `.rar` / `.tar`）＆ 単独起動**
-   * `archive_assoc_helper.py` による `ProgId`・`DefaultIcon`・`OpenWithProgids` 登録および解除連動に対応しています。Windows 11 の既定アプリ（`UserChoice`）は必要に応じて「設定 → アプリ → 既定のアプリ」で確定してください。
+3. **次世代の書庫形式を含む書庫関連付け（`.zip` / `.7z` / `.rar` / `.tar` / `.lzh` / `.cab` / `.zst` / `.tar.zst` / `.br` / `.knz` / `.bcm`）＆ 単独起動**
+   * `archive_ext_codecs.py` / `archive_assoc_helper.py` による `ProgId`・`DefaultIcon`・`OpenWithProgids` 登録および解除連動、設定での関連付け集約に対応しています。Windows 11 の既定アプリ（`UserChoice`）は必要に応じて「設定 → アプリ → 既定のアプリ」で確定してください。
 4. **Windows SmartScreen 警告**
    * 未署名配布版の初回起動時に表示される場合は、「詳細情報」→「実行」を選択してください。
 
