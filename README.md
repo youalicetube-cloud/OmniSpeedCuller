@@ -33,7 +33,7 @@
 ### 3. 動画・音楽プレイヤー
 * **動画再生デッキ**：再生／一時停止（`Space`）、コマ送り／コマ戻し、±10 秒シーク、前後動画移動、リピート（なし／1 曲／リスト）、タイムコードマーカー（`M`）。
 * **3D LUT（`.cube`）プレビュー**：動画再生時の LUT 選択・強度調整とリアルタイム描画。
-* **音楽ミニプレイヤー**：LED ドットマトリクス電光掲示板表示、イコライザ表示切替、プレイリスト作成・編集・リピート管理、MIDI（`.mid`）の WAV 合成フォールバック再生。
+* **音楽ミニプレイヤー**：LED ドットマトリクス電光掲示板表示、イコライザ表示切替、プレイリスト作成・編集・リピート管理。
 * **動画×音楽の連携**：動画から音声のみをミニプレイヤーで再生、曲再生中の動画自動ミュート（曲優先）、Windows ユーザー領域での音楽関連付け登録／解除。
 
 ### 4. 画像加工・注釈・出力
@@ -108,7 +108,7 @@ A Windows application designed to quickly browse, select, and organize large col
 ### 3. Video & Music Player
 * **Video Playback Deck**: Play/pause (`Space`), frame step forward/backward, ±10s seek, previous/next video navigation, repeat modes (none / single / list), and timecode markers (`M`).
 * **3D LUT (`.cube`) Preview**: Select 3D LUT files and adjust intensity in real time during video playback.
-* **Music Mini-Player**: LED dot-matrix marquee title display, toggleable equalizer animation, playlist builder/editor with repeat options, and WAV synthesis fallback for MIDI (`.mid`) playback.
+* **Music Mini-Player**: LED dot-matrix marquee title display, toggleable equalizer animation, and playlist builder/editor with repeat options.
 * **Video & Music Integration**: Play audio-only from video files in the mini-player, auto-mute video audio while music is playing (music priority), and register/unregister per-user Windows audio file associations.
 
 ### 4. Editing, Annotation & Export
@@ -145,3 +145,4 @@ The distribution ZIP excludes `plugins/`, `models/`, `*.bak`, `.launcher_sync.tr
 ## Disclaimer & Licenses
 * **Freeware**: Free for both personal and commercial use. Please back up important original data before using this app.
 * **OSS Licenses**: PySide6 (LGPL v3.0) / NumPy (BSD 3-Clause) / Pillow (HPND) / OpenCV (Apache 2.0) / rawpy (MIT / LGPL-2.1) / Send2Trash (BSD 3-Clause) / qrcode (BSD 3-Clause)
+```[cite: 1, 2, 3, 9, 10]
