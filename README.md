@@ -1,4 +1,4 @@
-# OmniSpeedCuller（オムニスピードカラー） v7.98
+# OmniSpeedCuller（オムニスピードカラー） v7.99
 **Windows 11 向け 写真・動画・音楽の選別、見比べ、書庫管理、一括リネーム＆リサイズアプリ**
 
 大量の写真や動画・音楽を、ひとつの画面で手早く選んで整理できる Windows 用アプリです。閲覧や見比べだけでなく、RAW 現像・動画再生・音楽ミニプレイヤー、書庫の仮想閲覧、レイヤー編集、一括リネーム、印刷・カード作成までまとめて扱えます。
@@ -60,10 +60,11 @@
 ---
 
 ## 外部ファイルについて（`plugins/` & `models/`）
-配布 ZIP には `plugins/` と `models/`（および `*.bak`・`.launcher_sync.trigger`・個人設定 JSON）は入っていません。必要なものだけ各自で用意してください。
+配布 ZIP には外部バイナリ（`.exe` / `.dll` / `.sfx`）や `models/`（および `*.bak`・`.launcher_sync.trigger`・個人設定 JSON）は同梱しません。非外部の補助ファイル（`archive_ext_codecs.py`、`plugins/archives/` の `.json`/`.py`、`plugins/decoders/` の `.json`）のみ同梱されます。
 
-* **AI 超解像モデル（`models/`）**：Real-ESRGAN などの `.onnx` モデルを配置。
-* **書庫ツール（`plugins/archives/`）**：7-Zip の `7z.exe` / `7z.dll` / `7z.sfx` や `unrar64.dll` などを配置。
+* **AI 超解像モデル（`models/`）**：Real-ESRGAN などの `.onnx` モデルを配置すると自動認識（別場所配置時のみ `Ctrl+,` から指定）。
+* **書庫ツール（`plugins/archives/`）**：`Kanzi64.exe` / `bcm.exe` は配置で自動認識。`7z.exe` / `7z.dll` / `7z.sfx` / `unrar64.dll` 等は未検出時のみ `Ctrl+,`（設定 ＞ 外部ツールパス）から指定。
+* **PSD デコーダ補助（`plugins/decoders/`）**：`psd_imagemagick.json` は配置で自動認識（`magick.exe` のパス指定が必要な環境のみ設定）。
 
 ---
 
@@ -74,7 +75,7 @@
 ---
 ---
 
-# OmniSpeedCuller v7.98 (English)
+# OmniSpeedCuller v7.99 (English)
 **Photo, Video & Audio Culling, Comparison, Archive Management, Batch Rename & Resize App for Windows 11**
 
 A Windows application designed to quickly browse, select, and organize large collections of photos, videos, and audio files from a single interface. Beyond viewing and side-by-side comparison, it handles RAW display and external handoff, video playback, a compact music mini-player, virtual archive browsing, layer-based annotation, batch renaming, and printing/card creation.
@@ -135,10 +136,11 @@ A Windows application designed to quickly browse, select, and organize large col
 ---
 
 ## External Files (`plugins/` & `models/`)
-The distribution ZIP excludes `plugins/`, `models/`, `*.bak`, `.launcher_sync.trigger`, and personal settings JSON files. Please provide only what you need:
+The distribution ZIP excludes external binaries (`.exe`, `.dll`, `.sfx`), `models/`, `*.bak`, `.launcher_sync.trigger`, and personal settings JSON files. Non-external helpers (`archive_ext_codecs.py`, `.json`/`.py` in `plugins/archives/`, `.json` in `plugins/decoders/`) are bundled.
 
-* **AI Upscale Models (`models/`)**: Place `.onnx` models such as Real-ESRGAN here.
-* **Archive Tools (`plugins/archives/`)**: Place 7-Zip (`7z.exe`, `7z.dll`, `7z.sfx`), `unrar64.dll`, etc. here.
+* **AI Upscale Models (`models/`)**: Place `.onnx` models in `models/` for auto-detection (or register via `Ctrl+,` if placed elsewhere).
+* **Archive Tools (`plugins/archives/`)**: `Kanzi64.exe` and `bcm.exe` are auto-detected when placed here. Set `7z.exe` / `rar.exe` paths in `Ctrl+,` (External Tools) only when needed.
+* **PSD Decoder Helpers (`plugins/decoders/`)**: `psd_imagemagick.json` is auto-detected when placed here (set `magick.exe` path only if required).
 
 ---
 
